@@ -16,13 +16,17 @@
 package top.leafage.common.data.core.converter;
 
 import org.springframework.core.convert.support.DefaultConversionService;
+import org.springframework.data.jdbc.core.mapping.AggregateReference;
 import org.springframework.util.StringUtils;
 import top.leafage.common.data.core.domain.TreeNode;
 
 import java.beans.BeanInfo;
 import java.beans.Introspector;
 import java.beans.PropertyDescriptor;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -134,6 +138,19 @@ public abstract class AbstractTreeNodeConverter {
         if (descriptor == null) return null;
 
         Class<?> targetType = descriptor.getPropertyType();
+        // 处理 AggregateReference 类型
+        if (AggregateReference.class.isAssignableFrom(targetType)) {
+            // 获取 AggregateReference<T, ID> 中的 ID 类型
+            Class<?> idType = resolveAggregateReferenceIdType(descriptor);
+            if (idType == null) return null;
+
+            // 先将 value 转为 ID 类型（如 Long）
+            Object id = DefaultConversionService.getSharedInstance().convert(value, idType);
+            if (id == null) return null;
+
+            // 包装为 AggregateReference
+            return AggregateReference.to(id);
+        }
         return DefaultConversionService.getSharedInstance().convert(value, targetType);
     }
 
@@ -186,6 +203,31 @@ public abstract class AbstractTreeNodeConverter {
             }
         }
         return meta;
+    }
+
+    private static Class<?> resolveAggregateReferenceIdType(PropertyDescriptor descriptor) {
+        try {
+            // 优先从字段获取泛型
+            Field field = descriptor.getReadMethod().getDeclaringClass()
+                    .getDeclaredField(descriptor.getName());
+            ParameterizedType pt = (ParameterizedType) field.getGenericType();
+            Type[] args = pt.getActualTypeArguments();
+            if (args.length == 2) {
+                return (Class<?>) args[1]; // 第二个泛型参数是 ID 类型
+            }
+        } catch (Exception e) {
+            // 忽略，尝试从 getter 方法获取
+            try {
+                Method getter = descriptor.getReadMethod();
+                ParameterizedType pt = (ParameterizedType) getter.getGenericReturnType();
+                Type[] args = pt.getActualTypeArguments();
+                if (args.length == 2) {
+                    return (Class<?>) args[1];
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
     }
 }
 

@@ -135,11 +135,11 @@ public interface ReactiveCrudService<D, V> extends PagingAndSortService {
 
     /**
      * 解析过滤条件字符串并构建查询的Criteria。
-     * 
+     * <p>
      * 过滤条件格式示例： "age:gt:18,status:eq:active,name:like:john"
      * 每个条件由字段名、操作符和对应值组成，三者之间用冒号分隔，
      * 多个条件之间用逗号分隔。
-     * 
+     * </p>
      * 支持的操作符包括：
      * - eq: 等于
      * - ne: 不等于
@@ -167,7 +167,7 @@ public interface ReactiveCrudService<D, V> extends PagingAndSortService {
             String[] tokens = part.trim().split(":", 3);
             if (tokens.length != 3) continue;
 
-            String field = tokens[0].trim();
+            String field = camelToUnderline(tokens[0].trim());
             String op = tokens[1].trim().toLowerCase();
             String value = tokens[2].trim();
 
@@ -179,14 +179,15 @@ public interface ReactiveCrudService<D, V> extends PagingAndSortService {
             if (convertedValue == null) {
                 continue;
             }
+            String column = camelToUnderline(field);
             Criteria condition = switch (op) {
-                case "eq" -> Criteria.where(field).is(convertedValue);
-                case "ne" -> Criteria.where(field).not(convertedValue);
-                case "like" -> Criteria.where(field).like("%" + value + "%");
-                case "gt" -> Criteria.where(field).greaterThan(convertedValue);
-                case "lt" -> Criteria.where(field).lessThan(convertedValue);
-                case "gte" -> Criteria.where(field).greaterThanOrEquals(convertedValue);
-                case "lte" -> Criteria.where(field).lessThanOrEquals(convertedValue);
+                case "eq" -> Criteria.where(column).is(convertedValue);
+                case "ne" -> Criteria.where(column).not(convertedValue);
+                case "like" -> Criteria.where(column).like("%" + value + "%");
+                case "gt" -> Criteria.where(column).greaterThan(convertedValue);
+                case "lt" -> Criteria.where(column).lessThan(convertedValue);
+                case "gte" -> Criteria.where(column).greaterThanOrEquals(convertedValue);
+                case "lte" -> Criteria.where(column).lessThanOrEquals(convertedValue);
                 default -> null;
             };
 
@@ -195,6 +196,30 @@ public interface ReactiveCrudService<D, V> extends PagingAndSortService {
         return criteria;
     }
 
+    /**
+     * camel to underline.
+     *
+     * @param field field name.
+     * @return field with underline.
+     */
+    default String camelToUnderline(String field) {
+        if (!StringUtils.hasText(field)) {
+            return field;
+        }
+        StringBuilder sb = new StringBuilder(field.length() + 8);
+        for (int i = 0; i < field.length(); i++) {
+            char c = field.charAt(i);
+            if (Character.isUpperCase(c)) {
+                if (i > 0) {
+                    sb.append('_');
+                }
+                sb.append(Character.toLowerCase(c));
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
 }
 
 

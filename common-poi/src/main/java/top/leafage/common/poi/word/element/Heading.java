@@ -25,7 +25,7 @@ import java.util.Objects;
  * doc heading
  *
  * @author wq li
- * @since 0.4.3
+ * @since 0.4.4
  */
 public class Heading implements WordElement {
 

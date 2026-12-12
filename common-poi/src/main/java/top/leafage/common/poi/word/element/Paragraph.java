@@ -26,7 +26,7 @@ import java.util.Objects;
  * doc paragraph
  *
  * @author wq li
- * @since 0.4.3
+ * @since 0.4.4
  */
 public class Paragraph implements WordElement {
 

@@ -15,7 +15,6 @@
 
 package top.leafage.common.logging.aspect;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -28,6 +27,7 @@ import org.springframework.web.multipart.MultipartFile;
 import top.leafage.common.logging.annotation.OperationLog;
 import top.leafage.common.logging.event.OperationLogEvent;
 
+import tools.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.Map;

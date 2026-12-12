@@ -26,7 +26,7 @@ import java.util.List;
  * word writer
  *
  * @author wq li
- * @since 0.4.3
+ * @since 0.4.4
  */
 public class ReactiveWordWriter {
 
