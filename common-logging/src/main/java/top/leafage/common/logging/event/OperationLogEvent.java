@@ -40,7 +40,7 @@ public class OperationLogEvent {
 
     private String message;
 
-    private String operator;
+    private String operatedBy;
 
 
     /**
@@ -223,17 +223,17 @@ public class OperationLogEvent {
      *
      * @return a {@link java.lang.String} object
      */
-    public String getOperator() {
-        return operator;
+    public String getOperatedBy() {
+        return operatedBy;
     }
 
     /**
      * Setter for the field <code>operator</code>.
      *
-     * @param operator a {@link java.lang.String} object
+     * @param operatedBy a {@link java.lang.String} object
      */
-    public void setOperator(String operator) {
-        this.operator = operator;
+    public void setOperatedBy(String operatedBy) {
+        this.operatedBy = operatedBy;
     }
 
     /**
@@ -347,7 +347,7 @@ public class OperationLogEvent {
          * @return the builder
          */
         public Builder operator(String operator) {
-            event.operator = operator;
+            event.operatedBy = operator;
             return this;
         }
 

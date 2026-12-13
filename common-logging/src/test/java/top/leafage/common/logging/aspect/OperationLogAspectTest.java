@@ -64,7 +64,7 @@ class OperationLogAspectTest {
         assertEquals(Map.of("id", 7L), event.getParams());
         assertNull(event.getResponse());
         assertEquals(OperationLogEvent.Status.SUCCEED, event.getStatus());
-        assertEquals("alice", event.getOperator());
+        assertEquals("alice", event.getOperatedBy());
         assertTrue(event.getDuration() >= 0);
     }
 
@@ -83,7 +83,7 @@ class OperationLogAspectTest {
         assertEquals(OperationLogEvent.Status.FAILED, event.getStatus());
         assertEquals("not allowed", event.getMessage());
         assertNull(event.getResponse());
-        assertNull(event.getOperator());
+        assertNull(event.getOperatedBy());
     }
 
     @Test

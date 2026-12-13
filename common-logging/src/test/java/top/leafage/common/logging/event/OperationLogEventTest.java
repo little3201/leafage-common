@@ -48,7 +48,7 @@ class OperationLogEventTest {
         assertEquals(OperationLogEvent.Status.SUCCEED, event.getStatus());
         assertEquals(5L, event.getDuration());
         assertEquals("done", event.getMessage());
-        assertEquals("alice", event.getOperator());
+        assertEquals("alice", event.getOperatedBy());
 
         event.setModule("users");
         event.setAction("delete");
@@ -58,7 +58,7 @@ class OperationLogEventTest {
         event.setStatus(OperationLogEvent.Status.FAILED);
         event.setDuration(6L);
         event.setMessage("failed");
-        event.setOperator("bob");
+        event.setOperatedBy("bob");
 
         assertEquals("users", event.getModule());
         assertEquals("delete", event.getAction());
@@ -67,7 +67,7 @@ class OperationLogEventTest {
         assertEquals(OperationLogEvent.Status.FAILED, event.getStatus());
         assertEquals(6L, event.getDuration());
         assertEquals("failed", event.getMessage());
-        assertEquals("bob", event.getOperator());
+        assertEquals("bob", event.getOperatedBy());
         assertEquals(OperationLogEvent.Status.SUCCEED, OperationLogEvent.Status.of("succeed"));
     }
 
