@@ -24,10 +24,10 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.databind.json.JsonMapper;
 import top.leafage.common.logging.annotation.OperationLog;
 import top.leafage.common.logging.event.OperationLogEvent;
 
-import tools.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -44,7 +44,7 @@ public class OperationLogAspect {
 
     private static final Set<String> QUERY_ACTIONS = Set.of("retrieve", "tree", "subset", "fetch");
 
-    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private final ApplicationEventPublisher eventPublisher;
 
