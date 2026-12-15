@@ -25,7 +25,6 @@
     </parent>
 
     <artifactId>common-dependencies</artifactId>
-
     <name>common-dependencies</name>
     <description>leafage common dependencies</description>
     <packaging>pom</packaging>
