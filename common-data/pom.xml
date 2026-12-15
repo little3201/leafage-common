@@ -25,7 +25,6 @@
     </parent>
 
     <artifactId>common-data</artifactId>
-
     <name>common-data</name>
     <description>leafage common data</description>
     <packaging>pom</packaging>
