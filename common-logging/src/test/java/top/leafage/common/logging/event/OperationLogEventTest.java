@@ -16,9 +16,10 @@
 package top.leafage.common.logging.event;
 
 import org.junit.jupiter.api.Test;
-import top.leafage.common.logging.autoconfigure.LoggingAutoConfiguration;
 import top.leafage.common.logging.aspect.OperationLogAspect;
+import top.leafage.common.logging.autoconfigure.LoggingAutoConfiguration;
 
+import java.util.Collections;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,7 +34,7 @@ class OperationLogEventTest {
                 .action("create")
                 .targetId(3L)
                 .params(Map.of("name", "item"))
-                .response("{\"id\":3}")
+                .response(Map.of("id", "3"))
                 .status(OperationLogEvent.Status.SUCCEED)
                 .duration(5L)
                 .message("done")
@@ -44,7 +45,7 @@ class OperationLogEventTest {
         assertEquals("create", event.getAction());
         assertEquals(3L, event.getTargetId());
         assertEquals(Map.of("name", "item"), event.getParams());
-        assertEquals("{\"id\":3}", event.getResponse());
+        assertEquals(Map.of("id", "3"), event.getResponse());
         assertEquals(OperationLogEvent.Status.SUCCEED, event.getStatus());
         assertEquals(5L, event.getDuration());
         assertEquals("done", event.getMessage());
@@ -73,7 +74,8 @@ class OperationLogEventTest {
 
     @Test
     void createsOperationLogAspectFromAutoConfiguration() {
-        OperationLogAspect aspect = new LoggingAutoConfiguration().operationLogAspect(event -> { });
+        OperationLogAspect aspect = new LoggingAutoConfiguration().operationLogAspect(event -> {
+        });
 
         assertNotNull(aspect);
     }

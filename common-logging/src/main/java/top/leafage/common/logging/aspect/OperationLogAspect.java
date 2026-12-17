@@ -24,6 +24,7 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 import top.leafage.common.logging.annotation.OperationLog;
 import top.leafage.common.logging.event.OperationLogEvent;
@@ -113,7 +114,7 @@ public class OperationLogAspect {
                 .action(action)
                 .targetId(targetId(parameterNames, args))
                 .params(params)
-                .response(isQuery ? null : MAPPER.writeValueAsString(response))
+                .response(isQuery ? null : MAPPER.convertValue(response, new TypeReference<>() {}))
                 .status(error == null ? OperationLogEvent.Status.SUCCEED : OperationLogEvent.Status.FAILED)
                 .duration(duration)
                 .message(error != null ? error.getMessage() : null)

@@ -15,7 +15,11 @@
 
 package top.leafage.common.logging.event;
 
+import org.springframework.util.Assert;
+
 import java.time.Instant;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -33,18 +37,20 @@ public class OperationLogEvent {
 
     private Map<String, Object> params;
 
-    private String response;
+    private Map<String, Object> response;
 
     private Status status;
 
+    /**
+     * Operation duration in milliseconds.
+     */
     private long duration;
 
     private String message;
 
     private String operatedBy;
-    
-    private final Instant operatedAt = Instant.now();
 
+    private final Instant operatedAt = Instant.now();
 
     /**
      * Constructor for OperationLogEvent.
@@ -154,7 +160,7 @@ public class OperationLogEvent {
      *
      * @return a {@link java.lang.String} object
      */
-    public String getResponse() {
+    public Map<String, Object> getResponse() {
         return response;
     }
 
@@ -163,7 +169,7 @@ public class OperationLogEvent {
      *
      * @param response a {@link java.lang.String} object
      */
-    public void setResponse(String response) {
+    public void setResponse(Map<String, Object> response) {
         this.response = response;
     }
 
@@ -299,7 +305,9 @@ public class OperationLogEvent {
          * @return the builder
          */
         public Builder params(Map<String, Object> params) {
-            event.params = params;
+            event.params = params == null
+                    ? null
+                    : Collections.unmodifiableMap(new HashMap<>(params));
             return this;
         }
 
@@ -309,7 +317,7 @@ public class OperationLogEvent {
          * @param response a {@link String} object
          * @return the builder
          */
-        public Builder response(String response) {
+        public Builder response(Map<String, Object> response) {
             event.response = response;
             return this;
         }
@@ -332,6 +340,10 @@ public class OperationLogEvent {
          * @return the builder
          */
         public Builder duration(long duration) {
+            if (duration < 0) {
+                throw new IllegalArgumentException(
+                        "duration cannot be negative");
+            }
             event.duration = duration;
             return this;
         }
@@ -364,6 +376,15 @@ public class OperationLogEvent {
          * @return the OperationLogEvent
          */
         public OperationLogEvent build() {
+            Assert.notNull(event.module, "module must not be null");
+            Assert.notNull(event.action, "action must not be null");
+            Assert.notNull(event.operatedBy, "operatedBy must not be null");
+
+            if (event.duration < 0) {
+                throw new IllegalArgumentException(
+                        "duration must not be negative");
+            }
+
             return event;
         }
     }

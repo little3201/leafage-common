@@ -72,6 +72,8 @@ class OperationLogAspectTest {
     void publishesFailureEventAndRethrowsBusinessException() throws Throwable {
         List<Object> events = new ArrayList<>();
         OperationLogAspect aspect = new OperationLogAspect(events::add);
+        SecurityContextHolder.getContext().setAuthentication(
+                UsernamePasswordAuthenticationToken.authenticated("alice", "n/a", AuthorityUtils.NO_AUTHORITIES));
         Method method = LoggedService.class.getDeclaredMethod("update", String.class);
         IllegalStateException failure = new IllegalStateException("not allowed");
 
@@ -83,7 +85,7 @@ class OperationLogAspectTest {
         assertEquals(OperationLogEvent.Status.FAILED, event.getStatus());
         assertEquals("not allowed", event.getMessage());
         assertNull(event.getResponse());
-        assertNull(event.getOperatedBy());
+        assertEquals("alice", event.getOperatedBy());
     }
 
     @Test
