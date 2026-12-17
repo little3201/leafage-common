@@ -15,6 +15,7 @@
 
 package top.leafage.common.logging.event;
 
+import java.time.Instant;
 import java.util.Map;
 
 /**
@@ -41,6 +42,8 @@ public class OperationLogEvent {
     private String message;
 
     private String operatedBy;
+    
+    private final Instant operatedAt = Instant.now();
 
 
     /**
@@ -236,6 +239,10 @@ public class OperationLogEvent {
         this.operatedBy = operatedBy;
     }
 
+    public Instant getOperatedAt() {
+        return operatedAt;
+    }
+
     /**
      * builder.
      *
@@ -341,13 +348,13 @@ public class OperationLogEvent {
         }
 
         /**
-         * Set operator
+         * Set operatedBy
          *
-         * @param operator a {@link String} object
+         * @param operatedBy a {@link String} object
          * @return the builder
          */
-        public Builder operator(String operator) {
-            event.operatedBy = operator;
+        public Builder operatedBy(String operatedBy) {
+            event.operatedBy = operatedBy;
             return this;
         }
 

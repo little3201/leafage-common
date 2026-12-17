@@ -19,8 +19,8 @@ public class LoggingConstant {
 
     public static final String INSERT_SQL = """
             INSERT INTO operation_logs
-                (id, module, action, target_id, params, response, status, duration, message, operated_by, operated_date)
+                (id, module, action, target_id, params, response, status, duration, message, operated_by, operated_at)
             VALUES
-                (nextval('operation_logs_seq'), ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                (nextval('operation_logs_seq'), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 }

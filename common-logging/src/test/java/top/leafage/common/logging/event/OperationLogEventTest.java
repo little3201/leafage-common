@@ -37,7 +37,7 @@ class OperationLogEventTest {
                 .status(OperationLogEvent.Status.SUCCEED)
                 .duration(5L)
                 .message("done")
-                .operator("alice")
+                .operatedBy("alice")
                 .build();
 
         assertEquals("orders", event.getModule());

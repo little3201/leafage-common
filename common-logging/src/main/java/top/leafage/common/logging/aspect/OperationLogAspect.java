@@ -113,11 +113,11 @@ public class OperationLogAspect {
                 .action(action)
                 .targetId(targetId(parameterNames, args))
                 .params(params)
-                .response(isQuery ? null : toJsonSafe(response))
+                .response(isQuery ? null : MAPPER.writeValueAsString(response))
                 .status(error == null ? OperationLogEvent.Status.SUCCEED : OperationLogEvent.Status.FAILED)
                 .duration(duration)
                 .message(error != null ? error.getMessage() : null)
-                .operator(operatorUsername())
+                .operatedBy(operatedBy())
                 .build();
     }
 
@@ -194,36 +194,11 @@ public class OperationLogAspect {
     }
 
     /**
-     * 转json
-     *
-     * @param obj 数据对象
-     * @return json字符
-     */
-    private String toJsonSafe(Object obj) {
-        if (obj == null) {
-            return null;
-        }
-
-        try {
-            String json = MAPPER.writeValueAsString(obj);
-
-            // 防止日志过大
-            if (json.length() > 2000) {
-                return json.substring(0, 2000);
-            }
-
-            return json;
-        } catch (Exception e) {
-            return "\"[unserializable: " + e.getClass().getSimpleName() + "]\"";
-        }
-    }
-
-    /**
      * 操作员账号
      *
      * @return 账号
      */
-    private String operatorUsername() {
+    private String operatedBy() {
         Authentication authentication =
                 SecurityContextHolder.getContext().getAuthentication();
 
