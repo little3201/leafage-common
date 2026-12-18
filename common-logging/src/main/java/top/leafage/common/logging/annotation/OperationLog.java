@@ -33,4 +33,9 @@ public @interface OperationLog {
      * @return a {@link String} object
      */
     String value();
+
+    /**
+     * 自定义需要脱敏的字段
+     */
+    String[] maskFields() default {};
 }

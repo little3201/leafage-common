@@ -62,7 +62,7 @@ class OperationLogAspectTest {
         assertEquals("retrieve", event.getAction());
         assertEquals(7L, event.getTargetId());
         assertEquals(Map.of("id", 7L), event.getParams());
-        assertNull(event.getResponse());
+        assertEquals("{\"name\":\"item\"}", event.getResponse());
         assertEquals(OperationLogEvent.Status.SUCCEED, event.getStatus());
         assertEquals("alice", event.getOperatedBy());
         assertTrue(event.getDuration() >= 0);

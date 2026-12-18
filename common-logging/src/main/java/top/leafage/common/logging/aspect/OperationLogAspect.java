@@ -24,8 +24,6 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.multipart.MultipartFile;
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.json.JsonMapper;
 import top.leafage.common.logging.annotation.OperationLog;
 import top.leafage.common.logging.event.OperationLogEvent;
 
@@ -33,7 +31,6 @@ import java.io.File;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
 /**
  * Operation log aspect
@@ -42,10 +39,6 @@ import java.util.Set;
  */
 @Aspect
 public class OperationLogAspect {
-
-    private static final Set<String> QUERY_ACTIONS = Set.of("retrieve", "tree", "subset", "fetch");
-
-    private static final JsonMapper MAPPER = JsonMapper.builder().build();
 
     private final ApplicationEventPublisher eventPublisher;
 
@@ -81,18 +74,20 @@ public class OperationLogAspect {
             throw e;
         } finally {
             long duration = System.currentTimeMillis() - start;
-
-            OperationLogEvent event = buildEvent(pjp, operationLog, response, error, duration);
+            String responseText = ResponseProcessor.process(
+                    response,
+                    operationLog
+            );
+            OperationLogEvent event = buildEvent(pjp, operationLog, responseText, error, duration);
             eventPublisher.publishEvent(event);
         }
     }
 
     private OperationLogEvent buildEvent(ProceedingJoinPoint pjp, OperationLog operationLog,
-                                         Object response, Throwable error, long duration) {
+                                         String response, Throwable error, long duration) {
         MethodSignature signature = (MethodSignature) pjp.getSignature();
         String[] parameterNames = signature.getParameterNames();
         String action = signature.getMethod().getName();
-        boolean isQuery = isQueryAction(action);
 
         Object[] args = pjp.getArgs();
         Map<String, Object> params = new LinkedHashMap<>();
@@ -114,17 +109,12 @@ public class OperationLogAspect {
                 .action(action)
                 .targetId(targetId(parameterNames, args))
                 .params(params)
-                .response(isQuery ? null : MAPPER.convertValue(response, new TypeReference<>() {}))
+                .response(response)
                 .status(error == null ? OperationLogEvent.Status.SUCCEED : OperationLogEvent.Status.FAILED)
                 .duration(duration)
                 .message(error != null ? error.getMessage() : null)
                 .operatedBy(operatedBy())
                 .build();
-    }
-
-    private boolean isQueryAction(String action) {
-        if (action == null) return false;
-        return QUERY_ACTIONS.contains(action.toLowerCase());
     }
 
     private boolean shouldIgnore(Object arg) {

@@ -56,4 +56,5 @@ public class LoggingAutoConfiguration {
     public OperationLogListener operationLogListener(OperationLogHandler handler) {
         return new OperationLogListener(handler);
     }
+
 }

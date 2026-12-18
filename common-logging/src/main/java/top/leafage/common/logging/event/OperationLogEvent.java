@@ -37,7 +37,7 @@ public class OperationLogEvent {
 
     private Map<String, Object> params;
 
-    private Map<String, Object> response;
+    private String response;
 
     private Status status;
 
@@ -160,7 +160,7 @@ public class OperationLogEvent {
      *
      * @return a {@link java.lang.String} object
      */
-    public Map<String, Object> getResponse() {
+    public String getResponse() {
         return response;
     }
 
@@ -169,7 +169,7 @@ public class OperationLogEvent {
      *
      * @param response a {@link java.lang.String} object
      */
-    public void setResponse(Map<String, Object> response) {
+    public void setResponse(String response) {
         this.response = response;
     }
 
@@ -317,7 +317,7 @@ public class OperationLogEvent {
          * @param response a {@link String} object
          * @return the builder
          */
-        public Builder response(Map<String, Object> response) {
+        public Builder response(String response) {
             event.response = response;
             return this;
         }

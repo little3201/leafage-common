@@ -34,7 +34,7 @@ class OperationLogEventTest {
                 .action("create")
                 .targetId(3L)
                 .params(Map.of("name", "item"))
-                .response(Map.of("id", "3"))
+                .response("{\"id\":3}")
                 .status(OperationLogEvent.Status.SUCCEED)
                 .duration(5L)
                 .message("done")
@@ -45,7 +45,7 @@ class OperationLogEventTest {
         assertEquals("create", event.getAction());
         assertEquals(3L, event.getTargetId());
         assertEquals(Map.of("name", "item"), event.getParams());
-        assertEquals(Map.of("id", "3"), event.getResponse());
+        assertEquals("{\"id\":3}", event.getResponse());
         assertEquals(OperationLogEvent.Status.SUCCEED, event.getStatus());
         assertEquals(5L, event.getDuration());
         assertEquals("done", event.getMessage());
