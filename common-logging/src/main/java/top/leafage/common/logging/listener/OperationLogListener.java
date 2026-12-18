@@ -19,8 +19,7 @@ package top.leafage.common.logging.listener;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
 import top.leafage.common.logging.event.OperationLogEvent;
-
-import java.util.function.Consumer;
+import top.leafage.common.logging.handler.OperationLogHandler;
 
 /**
  * Operation log listener
@@ -30,16 +29,21 @@ import java.util.function.Consumer;
  */
 public class OperationLogListener {
 
-    private final Consumer<OperationLogEvent> consumer;
+    private final OperationLogHandler handler;
 
-    public OperationLogListener(Consumer<OperationLogEvent> consumer) {
-        this.consumer = consumer;
+    public OperationLogListener(OperationLogHandler handler) {
+        this.handler = handler;
     }
 
+    /**
+     * handle log.
+     *
+     * @param event log event.
+     */
     @Async
     @EventListener
     public void handle(OperationLogEvent event) {
-        consumer.accept(event);
+        handler.handle(event);
     }
 
 }

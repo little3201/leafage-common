@@ -15,15 +15,14 @@
 
 package top.leafage.common.logging.autoconfigure;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import top.leafage.common.logging.aspect.OperationLogAspect;
-import top.leafage.common.logging.event.OperationLogEvent;
+import top.leafage.common.logging.handler.OperationLogHandler;
 import top.leafage.common.logging.listener.OperationLogListener;
-
-import java.util.function.Consumer;
 
 /**
  * logging auto configuration
@@ -48,12 +47,13 @@ public class LoggingAutoConfiguration {
     /**
      * Registe a {@link OperationLogListener} bean
      *
-     * @param consumer The {@link OperationLogEvent } publisher
+     * @param handler The {@link OperationLogHandler } handler
      * @return a {@link OperationLogListener} bean
      */
     @Bean
+    @ConditionalOnBean(OperationLogHandler.class)
     @ConditionalOnMissingBean(OperationLogListener.class)
-    public OperationLogListener operationLogListener(Consumer<OperationLogEvent> consumer) {
-        return new OperationLogListener(consumer);
+    public OperationLogListener operationLogListener(OperationLogHandler handler) {
+        return new OperationLogListener(handler);
     }
 }
